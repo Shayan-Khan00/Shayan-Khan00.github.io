@@ -626,16 +626,17 @@
         </article>
 
         <article class="project">
-          <div class="project-top"><span class="project-num">PROJECT 04</span><span class="project-badge">Sales Cloud · API</span></div>
+          <div class="project-top"><span class="project-num">PROJECT 04</span><span class="project-badge">HubSpot · API</span></div>
           <div class="project-body">
-            <h3>Sales Cloud Lead Management with REST API Integration &amp; Deployment</h3>
-            <p>A Sales Cloud project for lead management, connected to external systems through a REST API integration and taken through deployment.</p>
+            <h3>Salesforce–HubSpot Integration with REST API &amp; Deployment</h3>
+            <p>Salesforce connected with HubSpot CRM through a REST API integration — Account and Opportunity data is shared between the two systems, with lead intake, validation and deduplication, taken through deployment.</p>
             <ul class="project-points">
-              <li><strong>Apex REST endpoint</strong> receives leads from external systems with field validation before anything is saved.</li>
+              <li><strong>Account and Opportunity data shared</strong> between Salesforce and HubSpot, so both systems stay in step.</li>
+              <li><strong>Apex REST endpoint</strong> receives leads from HubSpot with field validation before anything is saved in Salesforce.</li>
               <li><strong>Deduplication checks</strong> match incoming leads against existing records, so the same lead never lands twice.</li>
-              <li><strong>Named Credentials</strong> keep endpoint authentication out of the code, and the build is taken through deployment.</li>
+              <li><strong>Named Credential callouts to HubSpot</strong> keep authentication out of the code, and the build is taken through deployment.</li>
             </ul>
-            <ul class="tags"><li>Sales Cloud</li><li>Apex REST</li><li>Named Credentials</li><li>Deduplication</li><li>Deployment</li></ul>
+            <ul class="tags"><li>HubSpot CRM</li><li>Sales Cloud</li><li>Apex REST</li><li>Named Credentials</li><li>Deduplication</li><li>Deployment</li></ul>
             <a class="project-link" href="https://github.com/Shayan-Khan00/Salesforce-project-/tree/main/sales-cloud-lead-management-api" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
               View code on GitHub
@@ -647,8 +648,8 @@
           <div class="project-top"><span class="project-num">PROJECT 05</span><span class="project-badge">Async Apex · Integration</span></div>
           <div class="project-body">
             <div class="project-main">
-              <h3>Async Integration Framework</h3>
-              <p>An asynchronous integration framework that moves leads to an external system reliably at volume — processing in the background, retrying failures automatically and logging every error instead of dropping records.</p>
+              <h3>Async Integration Framework — BulkSync Engine</h3>
+              <p>The <strong>BulkSync Engine</strong> application — an asynchronous integration framework that moves large volumes of records to an external system reliably, processing in the background, retrying failures automatically and logging every error instead of dropping records.</p>
               <ul class="project-points">
                 <li><strong>Batch Apex</strong> processes leads in chunks of 200, staying comfortably inside governor limits at any volume.</li>
                 <li><strong>Queueable Apex</strong> performs the REST callouts, chained from the batch so each chunk is sent independently.</li>
@@ -661,7 +662,7 @@
                 View code on GitHub
               </a>
             </div>
-            <div class="arch" aria-label="How the async integration framework runs">
+            <div class="arch" aria-label="How the BulkSync Engine async integration framework runs">
               <p class="arch-title">How it runs</p>
               <div class="arch-flow">
                 <div class="arch-step"><span class="arch-dot">01</span><span><b>Schedulable — nightly trigger</b><span>The job starts on schedule, no manual run needed.</span></span></div>
@@ -710,14 +711,15 @@
           <div class="project-body">
             <div class="project-main">
               <h3>Quiz App</h3>
-              <p>An interactive quiz application built in Salesforce — questions are managed as records, and users answer one question at a time before seeing their final score.</p>
+              <p>An interactive quiz application built in Salesforce with separate Lightning Web Component child components for the question, the options and the result — questions are managed as records, and users answer one question at a time before seeing their final score. The full code lives on GitHub; this page shows the description only.</p>
               <ul class="project-points">
                 <li><strong>Quiz_Question__c custom object</strong> holds the questions as records, so an admin can add or edit questions without touching code.</li>
                 <li><strong>Apex @AuraEnabled(cacheable=true) controller</strong> serves the questions, loaded into the component through the <strong>wire service</strong>.</li>
-                <li><strong>Lightning Web Component</strong> shows one question at a time with four options, a progress bar and Next / Previous navigation.</li>
-                <li><strong>Submit calculates the score</strong> and shows the result with a restart option, and a <strong>test class</strong> covers the controller.</li>
+                <li><strong>Separate child components</strong> for the question, the options and the result, composed by a parent quiz component with a progress bar and Next / Previous navigation.</li>
+                <li><strong>Parent-to-child data flow</strong> — data passes down through <strong>@api</strong> public properties, and the selected answer comes back up through <strong>custom events</strong>.</li>
+                <li><strong>Submit calculates the score</strong> and the result child component shows it with a restart option; a <strong>test class</strong> covers the controller.</li>
               </ul>
-              <ul class="tags"><li>LWC</li><li>Apex @AuraEnabled</li><li>Wire Service</li><li>Custom Objects</li><li>Test Classes</li></ul>
+              <ul class="tags"><li>LWC</li><li>Child Components</li><li>@api Properties</li><li>Custom Events</li><li>Apex @AuraEnabled</li><li>Wire Service</li><li>Custom Objects</li><li>Test Classes</li></ul>
               <a class="project-link" href="https://github.com/Shayan-Khan00/Salesforce-project-/tree/main/quiz-app" target="_blank" rel="noopener">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                 View code on GitHub
@@ -729,8 +731,8 @@
                 <div class="arch-step"><span class="arch-dot">01</span><span><b>Quiz_Question__c — question records</b><span>An admin manages the questions as custom object records.</span></span></div>
                 <div class="arch-step"><span class="arch-dot">02</span><span><b>Apex controller — cacheable</b><span>An @AuraEnabled(cacheable=true) method returns the questions.</span></span></div>
                 <div class="arch-step"><span class="arch-dot">03</span><span><b>Wire service — data loading</b><span>The component loads the questions reactively through the wire service.</span></span></div>
-                <div class="arch-step"><span class="arch-dot">04</span><span><b>LWC — one question at a time</b><span>Four options per question, a progress bar, and Next / Previous navigation.</span></span></div>
-                <div class="arch-step"><span class="arch-dot">05</span><span><b>Submit — score &amp; restart</b><span>The score is calculated on submit, with an option to restart the quiz.</span></span></div>
+                <div class="arch-step"><span class="arch-dot">04</span><span><b>Child components — question &amp; options</b><span>The parent passes data down with @api; the chosen answer returns up as a custom event.</span></span></div>
+                <div class="arch-step"><span class="arch-dot">05</span><span><b>Result component — score &amp; restart</b><span>The score is calculated on submit and shown by the separate result component, with an option to restart.</span></span></div>
               </div>
             </div>
           </div>
