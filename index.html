@@ -61,6 +61,42 @@
   nav.links a.nav-cta{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(47,123,255,.4)}
   nav.links a.nav-cta:hover{filter:brightness(1.12);color:#fff}
   @media (max-width:760px){.brand small{display:none}nav.links a{padding:10px 10px;font-size:14px}nav.links a.hide-sm{display:none}}
+  @media (max-width:480px){.brand>span{display:none}.nav-inner{gap:8px}}
+  [hidden]{display:none !important}
+
+  /* search */
+  .search-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(56,189,248,.10);color:#bae6fd;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:border-color .18s ease,background .18s ease,color .18s ease}
+  .search-toggle:hover,.search-toggle[aria-expanded="true"]{border-color:var(--sky);background:rgba(56,189,248,.20);color:var(--text)}
+  .search-toggle kbd{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;padding:2px 6px;line-height:1.2}
+  @media (max-width:900px){.search-toggle kbd{display:none}}
+  @media (max-width:760px){.search-toggle{padding:10px 12px;font-size:14px}.search-toggle .search-label{display:none}}
+  .search-panel{border-top:1px solid var(--line);background:rgba(6,13,38,.94)}
+  .search-inner{padding-block:18px 16px}
+  .search-form{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line-strong);border-radius:16px;background:rgba(4,8,26,.72);padding:6px 6px 6px 16px;transition:border-color .18s ease,box-shadow .18s ease}
+  .search-form:focus-within{border-color:var(--sky);box-shadow:0 0 0 4px rgba(56,189,248,.16)}
+  .search-form>svg{flex:0 0 auto;color:var(--sky)}
+  .search-form input{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--text);font-family:inherit;font-size:16.5px;font-weight:600;min-height:44px;padding:8px 2px;outline:none}
+  .search-form input::placeholder{color:var(--muted-2);font-weight:500}
+  .search-form input::-webkit-search-cancel-button{display:none}
+  .search-clear{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 13px;border-radius:11px;border:1px solid var(--line-strong);background:transparent;color:#bae6fd;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+  .search-clear:hover{border-color:var(--sky);background:rgba(56,189,248,.14)}
+  .search-submit{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border:0;border-radius:12px;background:var(--grad);color:#fff;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 24px rgba(47,123,255,.38);transition:filter .18s ease}
+  .search-submit:hover{filter:brightness(1.13)}
+  @media (max-width:560px){.search-form{padding-left:12px;gap:6px}.search-submit{padding:10px 14px}.search-clear{padding:8px 10px}.search-clear .clear-label{display:none}}
+  .search-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px}
+  .search-status{margin:0;color:var(--muted);font-size:14.5px;font-weight:600;flex:1 1 280px}
+  .search-status strong{color:#bae6fd}
+  .search-chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .search-chips span{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+  .search-chip{min-height:36px;padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(5,10,28,.55);color:#bae6fd;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+  .search-chip:hover{border-color:var(--sky);background:rgba(56,189,248,.16);color:var(--text)}
+  .search-empty{border:1px dashed var(--line-strong);border-radius:var(--radius);padding:34px 28px;text-align:center;background:rgba(11,23,56,.5);margin-top:18px}
+  .search-empty h3{margin:0 0 8px;font-size:21px}
+  .search-empty p{margin:0 auto 20px;color:var(--muted);max-width:34em}
+  .project.search-hit,.skill-group.search-hit{border-color:rgba(56,189,248,.65);box-shadow:0 0 0 1px rgba(56,189,248,.35),0 18px 44px rgba(47,123,255,.22)}
+  .tags li.tag-hit{border-color:var(--gold);color:#fde68a;background:rgba(245,192,68,.14)}
+  .tags li.tag-dim{opacity:.36}
+  mark{background:rgba(245,192,68,.85);color:#1a1205;border-radius:4px;padding:0 2px}
 
   /* hero */
   .hero{position:relative;overflow:hidden;padding:78px 0 66px}
@@ -330,8 +366,42 @@
       <a href="#projects">Projects</a>
       <a class="hide-sm" href="#engineering">Engineering</a>
       <a class="hide-sm" href="#work">Work with me</a>
+      <button class="search-toggle" type="button" id="search-toggle" aria-expanded="false" aria-controls="search-panel" aria-label="Search projects and skills">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <span class="search-label">Search</span>
+        <kbd aria-hidden="true">Ctrl K</kbd>
+      </button>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
+  </div>
+  <div class="search-panel" id="search-panel" hidden>
+    <div class="wrap search-inner">
+      <form class="search-form" id="search-form" role="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <label class="visually-hidden" for="site-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Search projects and skills</label>
+        <input type="search" id="site-search" name="q" placeholder="Search projects &amp; skills — try LWC, Batch Apex, HubSpot…" autocomplete="off" enterkeyhint="search">
+        <button class="search-clear js-clear-search" type="button" id="search-clear" hidden aria-label="Clear search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <span class="clear-label">Clear</span>
+        </button>
+        <button class="search-submit" type="submit">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+          Search
+        </button>
+      </form>
+      <div class="search-meta">
+        <p class="search-status" id="search-status" aria-live="polite">Type to filter the projects and skills below. Press Enter to jump to the results.</p>
+        <div class="search-chips" aria-label="Popular searches">
+          <span>Try</span>
+          <button class="search-chip" type="button" data-query="LWC">LWC</button>
+          <button class="search-chip" type="button" data-query="Batch Apex">Batch Apex</button>
+          <button class="search-chip" type="button" data-query="HubSpot">HubSpot</button>
+          <button class="search-chip" type="button" data-query="Service Cloud">Service Cloud</button>
+          <button class="search-chip" type="button" data-query="ChatGPT">ChatGPT</button>
+          <button class="search-chip" type="button" data-query="Flows">Flows</button>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -1082,6 +1152,224 @@
         }
       });
     }
+  })();
+</script>
+<script>
+  (function () {
+    var toggle = document.getElementById('search-toggle');
+    var panel = document.getElementById('search-panel');
+    var form = document.getElementById('search-form');
+    var input = document.getElementById('site-search');
+    var clearBtn = document.getElementById('search-clear');
+    var status = document.getElementById('search-status');
+    if (!toggle || !panel || !form || !input) return;
+
+    var projects = Array.prototype.slice.call(document.querySelectorAll('.project'));
+    var skillGroups = Array.prototype.slice.call(document.querySelectorAll('.skill-group'));
+    var allCode = document.querySelector('.all-code');
+    var defaultStatus = status.innerHTML;
+
+    function makeEmpty(id, title) {
+      var box = document.createElement('div');
+      box.className = 'search-empty';
+      box.id = id;
+      box.hidden = true;
+      var h = document.createElement('h3');
+      h.textContent = title;
+      var p = document.createElement('p');
+      p.className = 'search-empty-text';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-ghost js-clear-search';
+      btn.textContent = 'Clear search — show everything';
+      box.appendChild(h);
+      box.appendChild(p);
+      box.appendChild(btn);
+      return box;
+    }
+    var projectsEmpty = makeEmpty('projects-empty', 'No matching projects');
+    var projectsGrid = document.querySelector('.projects-grid');
+    if (projectsGrid && projectsGrid.parentNode) {
+      projectsGrid.parentNode.insertBefore(projectsEmpty, projectsGrid.nextSibling);
+    }
+    var skillsEmpty = makeEmpty('skills-empty', 'No matching skills');
+    var skillsGrid = document.querySelector('.skills-grid');
+    if (skillsGrid && skillsGrid.parentNode) {
+      skillsGrid.parentNode.insertBefore(skillsEmpty, skillsGrid.nextSibling);
+    }
+
+    /* Elements whose text gets <mark> highlighting; originals kept for restore */
+    var markTargets = Array.prototype.slice.call(document.querySelectorAll(
+      '.project h3, .project .project-badge, .project .tags li, .skill-group h3, .skill-group .tags li'
+    ));
+    var originals = markTargets.map(function (el) { return el.innerHTML; });
+
+    function normalize(s) { return (s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+    function termsOf(q) { return normalize(q).split(' ').filter(Boolean); }
+    function matchesAll(text, terms) {
+      var t = normalize(text);
+      return terms.every(function (term) { return t.indexOf(term) !== -1; });
+    }
+    function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+    function restoreMarks() {
+      markTargets.forEach(function (el, i) { el.innerHTML = originals[i]; });
+    }
+    function applyMarks(terms) {
+      restoreMarks();
+      if (!terms.length) return;
+      var sorted = terms.slice().sort(function (a, b) { return b.length - a.length; });
+      var re = new RegExp('(' + sorted.map(escapeRegExp).join('|') + ')', 'ig');
+      markTargets.forEach(function (el) {
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function (node) {
+          if (!re.test(node.nodeValue)) { re.lastIndex = 0; return; }
+          re.lastIndex = 0;
+          var frag = document.createDocumentFragment();
+          var last = 0, m;
+          while ((m = re.exec(node.nodeValue)) !== null) {
+            if (m.index > last) frag.appendChild(document.createTextNode(node.nodeValue.slice(last, m.index)));
+            var mark = document.createElement('mark');
+            mark.textContent = m[0];
+            frag.appendChild(mark);
+            last = m.index + m[0].length;
+            if (m[0].length === 0) re.lastIndex++;
+          }
+          if (last < node.nodeValue.length) frag.appendChild(document.createTextNode(node.nodeValue.slice(last)));
+          node.parentNode.replaceChild(frag, node);
+        });
+      });
+    }
+
+    function setEmpty(box, show, query, kind) {
+      box.hidden = !show;
+      if (show) {
+        box.querySelector('.search-empty-text').textContent =
+          'Nothing in ' + kind + ' matches "' + query + '". Try a shorter word — for example "Apex", "LWC" or "Flows" — or clear the search to see everything again.';
+      }
+    }
+
+    function runSearch() {
+      var query = input.value.trim();
+      var terms = termsOf(query);
+      clearBtn.hidden = !query;
+
+      if (!terms.length) {
+        projects.forEach(function (card) { card.hidden = false; card.classList.remove('search-hit'); });
+        skillGroups.forEach(function (group) { group.hidden = false; group.classList.remove('search-hit'); });
+        document.querySelectorAll('.tags li').forEach(function (li) { li.classList.remove('tag-hit', 'tag-dim'); });
+        if (allCode) allCode.hidden = false;
+        projectsEmpty.hidden = true;
+        skillsEmpty.hidden = true;
+        restoreMarks();
+        status.innerHTML = defaultStatus;
+        return { projects: projects.length, skills: skillGroups.length };
+      }
+
+      var projectHits = 0;
+      projects.forEach(function (card) {
+        var hit = matchesAll(card.textContent, terms);
+        card.hidden = !hit;
+        card.classList.toggle('search-hit', hit);
+        if (hit) projectHits++;
+        card.querySelectorAll('.tags li').forEach(function (li) {
+          var tagHit = terms.some(function (t) { return normalize(li.textContent).indexOf(t) !== -1; });
+          li.classList.toggle('tag-hit', hit && tagHit);
+          li.classList.remove('tag-dim');
+        });
+      });
+
+      var skillHits = 0;
+      skillGroups.forEach(function (group) {
+        var hit = matchesAll(group.textContent, terms);
+        group.hidden = !hit;
+        group.classList.toggle('search-hit', hit);
+        if (hit) skillHits++;
+        var tags = Array.prototype.slice.call(group.querySelectorAll('.tags li'));
+        var anyTagHit = tags.some(function (li) {
+          return terms.some(function (t) { return normalize(li.textContent).indexOf(t) !== -1; });
+        });
+        tags.forEach(function (li) {
+          var tagHit = terms.some(function (t) { return normalize(li.textContent).indexOf(t) !== -1; });
+          li.classList.toggle('tag-hit', hit && tagHit);
+          li.classList.toggle('tag-dim', hit && anyTagHit && !tagHit);
+        });
+      });
+
+      if (allCode) allCode.hidden = projectHits === 0;
+      setEmpty(projectsEmpty, projectHits === 0, query, 'projects');
+      setEmpty(skillsEmpty, skillHits === 0, query, 'skills');
+      applyMarks(terms);
+
+      if (projectHits === 0 && skillHits === 0) {
+        status.innerHTML = 'No results for <strong>"' + query.replace(/</g, '&lt;') + '"</strong> — no project or skill matches. Try "Apex", "LWC" or "Flows", or clear the search.';
+      } else {
+        status.innerHTML = '<strong>' + projectHits + ' of ' + projects.length + ' projects</strong> and <strong>' +
+          skillHits + ' of ' + skillGroups.length + ' skill areas</strong> match "' +
+          query.replace(/</g, '&lt;') + '". Press Enter to jump to the results.';
+      }
+      return { projects: projectHits, skills: skillHits };
+    }
+
+    function openPanel(focusInput) {
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      if (focusInput !== false) input.focus();
+    }
+    function closePanel(refocus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      if (refocus) toggle.focus();
+    }
+    function clearSearch(focusInput) {
+      input.value = '';
+      runSearch();
+      if (focusInput) input.focus();
+    }
+
+    toggle.addEventListener('click', function () {
+      if (panel.hidden) openPanel(); else closePanel(true);
+    });
+    input.addEventListener('input', runSearch);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var result = runSearch();
+      var target = null;
+      if (result.projects > 0) target = document.getElementById('projects');
+      else if (result.skills > 0) target = document.getElementById('skills');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.js-clear-search') : null;
+      if (btn) clearSearch(true);
+      var chip = e.target.closest ? e.target.closest('.search-chip') : null;
+      if (chip) {
+        input.value = chip.getAttribute('data-query') || '';
+        openPanel(false);
+        runSearch();
+        input.focus();
+      }
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (input.value) clearSearch(true); else closePanel(true);
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      var tag = (e.target && e.target.tagName) || '';
+      var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openPanel();
+      } else if (e.key === '/' && !typing) {
+        e.preventDefault();
+        openPanel();
+      } else if (e.key === 'Escape' && !panel.hidden && !typing) {
+        closePanel(true);
+      }
+    });
   })();
 </script>
 </body>
