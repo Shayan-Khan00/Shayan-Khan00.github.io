@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Shayan Khan — Salesforce Developer from Pakistan, open to project work, remote and on-site roles. Bulkified Apex, Lightning Web Components, Flows, Batch & Queueable async processing, Service Cloud, Sales Cloud and REST API integrations — seven projects with full code on GitHub." />
+<meta name="description" content="Shayan Khan — Salesforce Developer from Pakistan with company and freelance client experience at TeamCo Cloud, Serve IT Pro and on Fiverr. Bulkified Apex, Lightning Web Components, Flows, async processing, Service Cloud, Sales Cloud, REST API integrations and production deployment — seven projects with full code on GitHub." />
 <link rel="icon" href="data:," />
 <title>Shayan Khan — Salesforce Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -187,6 +187,34 @@
   .all-code p{margin:0;color:var(--muted);max-width:36em}
   .all-code strong{color:var(--text);font-family:"Sora",sans-serif}
 
+  /* experience */
+  .exp-list{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:linear-gradient(170deg,rgba(14,30,71,.72),rgba(8,17,48,.92))}
+  .exp-item{display:grid;grid-template-columns:290px 1fr;gap:14px 44px;padding:34px 36px}
+  .exp-item + .exp-item{border-top:1px solid var(--line)}
+  @media (max-width:820px){.exp-item{grid-template-columns:1fr;padding:28px 24px;gap:10px}}
+  .exp-kind{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:4px 0 10px}
+  .exp-item h3{font-size:25px;line-height:1.22;margin:0 0 6px}
+  .exp-role{color:#bae6fd;font-weight:800;margin:0}
+  .exp-item > div:last-child > p{color:var(--muted);font-size:16px;line-height:1.68;margin:2px 0 18px}
+  .exp-points{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px}
+  .exp-points li{position:relative;color:var(--muted);font-size:15px;line-height:1.58;padding-left:22px}
+  .exp-points li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--grad);transform:rotate(45deg)}
+  .exp-points strong{color:var(--text)}
+  .deploy{margin-top:18px;border:1px solid var(--line-strong);border-radius:26px;padding:32px 34px;background:radial-gradient(560px 260px at 96% -30%,rgba(56,189,248,.30),transparent 65%),linear-gradient(160deg,rgba(16,36,86,.92),rgba(8,17,48,.96))}
+  @media (max-width:640px){.deploy{padding:28px 24px}}
+  .deploy-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:8px}
+  .deploy h3{font-size:24px;margin:0}
+  .deploy-kind{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0}
+  .deploy > p{color:var(--muted);margin:0 0 26px;max-width:46em}
+  .deploy-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  @media (max-width:980px){.deploy-steps{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:620px){.deploy-steps{grid-template-columns:1fr 1fr}}
+  @media (max-width:430px){.deploy-steps{grid-template-columns:1fr}}
+  .deploy-steps li{border:1px solid var(--line);border-radius:17px;padding:18px;background:rgba(4,8,26,.5)}
+  .deploy-steps .d-num{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;color:var(--sky);display:block;margin-bottom:10px}
+  .deploy-steps b{display:block;font-family:"Sora",sans-serif;font-size:15.5px;line-height:1.35;margin-bottom:6px}
+  .deploy-steps span{color:var(--muted);font-size:13.5px;line-height:1.55}
+
   /* work */
   .work-band{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line-strong);border-radius:26px;overflow:hidden;background:linear-gradient(160deg,rgba(16,36,86,.9),rgba(8,17,48,.95))}
   @media (max-width:820px){.work-band{grid-template-columns:1fr}}
@@ -295,6 +323,7 @@
     </a>
     <nav class="links" aria-label="Sections">
       <a class="hide-sm" href="#about">About</a>
+      <a class="hide-sm" href="#experience">Experience</a>
       <a class="hide-sm" href="#skills">Skills</a>
       <a class="hide-sm" href="#services">Services</a>
       <a href="#projects">Projects</a>
@@ -318,8 +347,10 @@
           I build Salesforce systems with <strong>bulkified Apex</strong>, <strong>Lightning Web Components</strong>,
           <strong>Flows</strong> and <strong>asynchronous processing</strong> — Batch, Queueable and Schedulable Apex
           with REST callouts, retries and error logging, across Sales Cloud and Service Cloud.
-          I am <strong>looking for project work</strong> and open to Salesforce Developer roles,
-          <strong>remote or on-site</strong>, from Pakistan.
+          I have worked as a Salesforce Developer with companies including <strong>TeamCo Cloud</strong>
+          and <strong>Serve IT Pro</strong>, alongside <strong>freelance client work on Fiverr</strong> —
+          building, testing and deploying to production. I am <strong>looking for project work</strong>
+          and open to Salesforce Developer roles, <strong>remote or on-site</strong>, from Pakistan.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#contact">
@@ -363,6 +394,10 @@
               <span><strong>BS Computer Science</strong> — Virtual University of Pakistan (2026)</span>
             </li>
             <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span><strong>TeamCo Cloud · Serve IT Pro · Fiverr</strong> — company &amp; freelance client experience</span>
+            </li>
+            <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
               <span>Seven Salesforce projects with <strong>full code on GitHub</strong></span>
             </li>
@@ -393,7 +428,7 @@
   <div class="wrap">
     <div class="stats">
       <div class="stat"><b>7</b><span>Salesforce projects on GitHub</span></div>
-      <div class="stat"><b>3</b><span>Async patterns — Batch, Queueable, Schedulable</span></div>
+      <div class="stat"><b>3</b><span>Roles — TeamCo Cloud, Serve IT Pro &amp; freelance</span></div>
       <div class="stat"><b>2</b><span>Clouds — Sales &amp; Service</span></div>
       <div class="stat"><b>Now</b><span>Available — remote &amp; on-site</span></div>
     </div>
@@ -410,6 +445,13 @@
             I am <strong>looking for project work</strong> and available for <strong>remote and on-site</strong>
             roles. I work with Apex, Lightning Web Components, Flows, Service Cloud automation and
             REST API integrations.
+          </p>
+          <p>
+            My professional experience spans <strong>company roles and freelance client work</strong>:
+            Salesforce Developer at <strong>TeamCo Cloud</strong> (remote) and at <strong>Serve IT Pro</strong>,
+            plus client projects delivered through <strong>Fiverr</strong>. That work covers the full delivery
+            cycle — building in a sandbox, writing test classes, and <strong>deploying to production</strong>
+            with post-deployment checks — not just code that runs in a developer org.
           </p>
           <p>
             My work goes deeper than configuration alone: <strong>bulkified triggers</strong> built on a handler
@@ -450,10 +492,86 @@
     </div>
   </section>
 
+  <!-- EXPERIENCE -->
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Experience</h2></div>
+      <p class="sec-sub">Professional experience across companies and freelance client work — Salesforce development delivered for real teams and clients, from sandbox build through production deployment.</p>
+      <div class="exp-list">
+        <article class="exp-item">
+          <div>
+            <p class="exp-kind">Company · Remote</p>
+            <h3>TeamCo Cloud</h3>
+            <p class="exp-role">Salesforce Developer</p>
+          </div>
+          <div>
+            <p>Salesforce development for a remote team, working across Sales Cloud features, custom Lightning interfaces and integrations with external systems.</p>
+            <ul class="exp-points">
+              <li><strong>Bulkified Apex and trigger handler pattern</strong> for lead and opportunity processes that stay safe at volume.</li>
+              <li><strong>Lightning Web Components</strong> — including dashboard and deal-board style views with aggregate SOQL and wire-service data loading.</li>
+              <li><strong>REST API integrations</strong>, including connecting Salesforce with HubSpot CRM so Account and Opportunity data stays shared between systems.</li>
+              <li><strong>Asynchronous Apex</strong> — Batch, Queueable and Schedulable jobs for large-volume processing, with retries and error logging.</li>
+            </ul>
+            <ul class="tags"><li>Apex</li><li>LWC</li><li>Sales Cloud</li><li>HubSpot Integration</li><li>Async Apex</li><li>Remote Team</li></ul>
+          </div>
+        </article>
+        <article class="exp-item">
+          <div>
+            <p class="exp-kind">Company</p>
+            <h3>Serve IT Pro</h3>
+            <p class="exp-role">Salesforce Developer</p>
+          </div>
+          <div>
+            <p>Salesforce development and administration focused on automation — making sure leads and support cases move quickly, reach the right people and never sit unanswered.</p>
+            <ul class="exp-points">
+              <li><strong>Service Cloud case management</strong> with assignment and escalation rules, so cases reach the right queue and are reassigned when they age.</li>
+              <li><strong>Record-triggered Flows and email automation</strong> for lead alerts and case status updates.</li>
+              <li><strong>Validation rules and data quality checks</strong>, including lead deduplication before records are saved.</li>
+              <li><strong>Reports and dashboards</strong> giving the team a clear view of pipeline and support activity.</li>
+            </ul>
+            <ul class="tags"><li>Service Cloud</li><li>Flows</li><li>Case Management</li><li>Email Automation</li><li>Reports &amp; Dashboards</li></ul>
+          </div>
+        </article>
+        <article class="exp-item">
+          <div>
+            <p class="exp-kind">Freelance · Client Work</p>
+            <h3>Fiverr</h3>
+            <p class="exp-role">Freelance Salesforce Developer</p>
+          </div>
+          <div>
+            <p>Freelance Salesforce work for clients — taking requirements directly from the client, building the solution, and handing over working, tested functionality.</p>
+            <ul class="exp-points">
+              <li><strong>Custom Lightning Web Components</strong> built to client requirements, including parent-to-child components with @api properties and custom events.</li>
+              <li><strong>AI and API integrations</strong>, including bringing ChatGPT inside Salesforce through an Apex controller, Named Credential and REST callout.</li>
+              <li><strong>Interactive applications</strong> such as a quiz app with separate question, options and result components backed by custom objects.</li>
+              <li><strong>Direct client communication</strong> — understanding the requirement, explaining the approach, and delivering with test classes.</li>
+            </ul>
+            <ul class="tags"><li>Client Projects</li><li>LWC</li><li>ChatGPT Integration</li><li>Custom Objects</li><li>Test Classes</li></ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="deploy">
+        <div class="deploy-head">
+          <h3>Production deployment</h3>
+          <p class="deploy-kind">Sandbox → Production</p>
+        </div>
+        <p>Work is not finished when it runs in a developer org. I follow a proper release path so changes reach production safely and can be checked, explained and handed over.</p>
+        <ol class="deploy-steps">
+          <li><span class="d-num">STEP 01</span><b>Sandbox development</b><span>Build and configure in a sandbox first — never directly in production.</span></li>
+          <li><span class="d-num">STEP 02</span><b>Test classes &amp; coverage</b><span>Apex test classes with HTTP callout mocks, meeting production code-coverage requirements.</span></li>
+          <li><span class="d-num">STEP 03</span><b>Validation</b><span>Validate the deployment against production before releasing, so failures surface early.</span></li>
+          <li><span class="d-num">STEP 04</span><b>Deploy to production</b><span>Release with change sets or the Salesforce CLI, with components version-controlled in Git.</span></li>
+          <li><span class="d-num">STEP 05</span><b>Post-deployment checks</b><span>Verify records, automation, integrations and scheduled jobs behave correctly in the live org.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <!-- SKILLS -->
   <section class="block" id="skills">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Skills</h2></div>
+      <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Skills</h2></div>
       <p class="sec-sub">Development, automation, clouds and tools — the full Salesforce toolkit I bring to a project or a team.</p>
       <div class="skills-grid">
         <div class="skill-group">
@@ -517,8 +635,11 @@
             <li>GitHub</li>
             <li>Test Classes</li>
             <li>HTTP Callout Mocks</li>
-            <li>Deployment</li>
+            <li>Sandbox Development</li>
+            <li>Production Deployment</li>
             <li>Change Sets</li>
+            <li>Salesforce CLI</li>
+            <li>Post-Deployment Checks</li>
           </ul>
         </div>
       </div>
@@ -528,7 +649,7 @@
   <!-- SERVICES -->
   <section class="block" id="services">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">What I can build for you</h2></div>
+      <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">What I can build for you</h2></div>
       <p class="sec-sub">Services drawn from my seven published projects — each one backed by full code you can review on GitHub before we start.</p>
       <div class="services-grid">
         <div class="service">
@@ -568,7 +689,7 @@
   <!-- PROJECTS -->
   <section class="block" id="projects">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Projects</h2></div>
+      <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Projects</h2></div>
       <p class="sec-sub">Seven Salesforce projects with the full code published on GitHub — from dashboards and automation to an asynchronous integration framework, a ChatGPT assistant inside Salesforce and an interactive quiz app. Open any project to see how it is built.</p>
       <div class="projects-grid">
         <article class="project">
@@ -753,7 +874,7 @@
   <!-- ENGINEERING -->
   <section class="block" id="engineering">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">How I build</h2></div>
+      <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">How I build</h2></div>
       <p class="sec-sub">The engineering practices behind the projects above — the difference between code that works on ten records and code that still works on ten thousand.</p>
       <div class="eng-grid">
         <div class="eng-list">
@@ -784,8 +905,8 @@
           </div>
           <div class="eng-card">
             <span class="eng-k">Delivery</span>
-            <h3>Git, GitHub &amp; deployment</h3>
-            <p>Every project lives in Git with its full code published on GitHub, and changes are taken through deployment — reviewable, repeatable and ready to hand over.</p>
+            <h3>Git, GitHub &amp; production deployment</h3>
+            <p>Every project lives in Git with its full code published on GitHub. Changes are built in a sandbox, covered by test classes, validated, then deployed to production with change sets or the Salesforce CLI — followed by post-deployment checks in the live org.</p>
           </div>
         </div>
         <div class="code-card" aria-label="Trigger handler pattern illustration">
@@ -817,7 +938,7 @@
   <!-- WORK WITH ME -->
   <section class="block" id="work">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Work with me</h2></div>
+      <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">Work with me</h2></div>
       <p class="sec-sub">I am actively looking for project work and I am ready to start right away. If your team needs Salesforce built, automated or connected to other systems, here are the ways we can work together:</p>
       <div class="work-band">
         <div class="work-option">
@@ -847,7 +968,7 @@
   <!-- CERTIFICATION & EDUCATION -->
   <section class="block" id="credentials">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">Certification &amp; education</h2></div>
+      <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">Certification &amp; education</h2></div>
       <div class="cred-grid">
         <div class="cred">
           <div class="cred-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9.5 9 2 2 3.5-3.5"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></div>
@@ -919,6 +1040,7 @@
   <div class="wrap footer-inner">
     <span>Shayan Khan · Salesforce Developer · Pakistan · Remote &amp; on-site</span>
     <span class="footer-links">
+      <a href="#experience">Experience</a>
       <a href="#services">Services</a>
       <a href="#projects">Projects</a>
       <a href="#engineering">Engineering</a>
